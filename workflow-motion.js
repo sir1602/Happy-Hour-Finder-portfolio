@@ -28,9 +28,10 @@
     wf2: ['WF2 · Daily Deal Re-Validation', 'At 4 AM it takes the 20 venues checked longest ago, crawls each once, and has Gemini check every deal stored for it. After two model failures in a row it stops calling the model for the night.'],
     wf6: ['WF6 · Venue Artwork Backfill', 'Finds a venue a picture of itself on its own website. The picture waits in a private bucket until it is approved in the review console.'],
     engine: ['Area Scan Engine', 'Apify sweeps Google Maps for an area, venues already on file are dropped, and each new one is crawled and read by one Gemini call, or taken from Google’s own listed happy hours. It never writes to the database itself.'],
-    crawler: ['Site Crawler', 'Two rounds of plain HTTP: the known page, the homepage and the sitemap, then up to six pages scored by words like “happy hour”, “specials” and the neighborhood name. It returns evidence, never a verdict.'],
+    crawler: ['Site Crawler', 'Two rounds of plain HTTP: the known page, the homepage and the sitemap, then up to six pages scored by words like “happy hour”, “specials” and the neighborhood name. It returns evidence, never a verdict, and passes on at most one PDF menu link that names a happy hour.'],
     probe: ['Deep Probe', 'For sites plain HTTP can’t read. Gemini fetches the page or searches the web and says which, and only a reading from the venue’s own site counts as high trust. At most 18 a day.'],
     wf1: ['WF1 · Deal Intake API', 'The one door for every automated source. It dedupes, geocodes and normalizes, and refuses a venue it can’t place rather than guess. One SQL function then decides live or pending.'],
+    menupdf: ['Menu PDF', 'Some bars post their happy hour only as a PDF menu. The re-check sends a few each night to a Supabase Edge Function that renders the first pages as pictures, and one Gemini call reads the hours off them. It only files proposed fixes, each with the page it read, and never marks a deal checked: a PDF can be old.'],
     ocr: ['Menu Photo OCR', 'One photo in, deal fields out. Its confidence is capped below the publish bar, and a failure comes back as an answer the app can show, not a crash.'],
     active: ['Live in the app', 'Active deals, shown with countdowns that run on the venue’s own clock.'],
     db: ['Publish gate, in SQL', 'A deal goes live only at confidence of 0.80 or more with a time window the app’s own parser accepts. The guardrails live here too, so they hold whatever a model returns.'],
@@ -62,7 +63,11 @@
       { nodes: ['wf2', 'probe'], paths: ['wf2-probe'],
         text: 'Sites plain HTTP can’t read go to the Deep Probe, where Gemini renders the page or searches for it. At most 18 probes a day.' },
       { nodes: ['probe', 'queue'], paths: ['probe-queue'],
-        text: 'The probe can only file proposals for review. It has no write path to a live deal.' }
+        text: 'The probe can only file proposals for review. It has no write path to a live deal.' },
+      { nodes: ['wf2', 'menupdf'], paths: ['wf2-menupdf'],
+        text: 'If the crawl found a happy-hour PDF menu, a few each night go to Menu PDF. An Edge Function renders the first pages as pictures, and Gemini reads the hours off them.' },
+      { nodes: ['menupdf', 'queue'], paths: ['menupdf-queue'],
+        text: 'What it reads becomes a proposed fix with a picture of the page, for a person to approve. A PDF can be old, so it never marks a deal checked.' }
     ] },
     photo: { name: 'Menu photo', steps: [
       { nodes: ['app', 'wf1'], paths: ['app-wf1'],
@@ -75,8 +80,8 @@
         text: 'On Submit the app saves a pending deal, so a person approves it before anyone sees it.' }
     ] },
     review: { name: 'Human review', steps: [
-      { nodes: ['db', 'app', 'probe', 'queue'], paths: ['db-queue', { id: 'app-queue', at: 200 }, { id: 'probe-queue', at: 400 }],
-        text: 'Three things feed the review queue: deals under the publish bar, app submissions, and corrections the probe proposes.' },
+      { nodes: ['db', 'app', 'probe', 'menupdf', 'queue'], paths: ['db-queue', { id: 'app-queue', at: 200 }, { id: 'probe-queue', at: 400 }, { id: 'menupdf-queue', at: 600 }],
+        text: 'Four things feed the review queue: deals under the publish bar, app submissions, and fixes proposed by the probe and the PDF menu reader.' },
       { nodes: ['queue', 'wf4'], paths: ['queue-wf4'],
         text: 'Every Monday an email lists what is waiting, and a review console shows the evidence beside each item.' },
       { nodes: ['wf6', 'wf4'], paths: ['wf6-wf4'],

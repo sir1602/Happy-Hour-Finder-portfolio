@@ -151,6 +151,8 @@ p { text-wrap: pretty; }
 .project-info { padding: 56px; display: flex; flex-direction: column; justify-content: center; }
 .project-kicker { font: 700 11px var(--display); letter-spacing: 1.5px; color: var(--accent-ink); text-transform: uppercase; }
 .project-info h3 { font-size: 46px; line-height: 1.05; letter-spacing: -2px; margin: 12px 0; }
+/* The app's old name, kept beside the new one so links and the repo name still make sense. */
+.project-aka { display: block; font-size: 15px; letter-spacing: 0; font-weight: 500; color: var(--muted); margin-top: 6px; }
 .project-lead { font-size: 19px; margin: 0 0 12px; }
 .project-info p:not(.project-lead) { color: var(--muted); margin: 0 0 8px; }
 .project-points { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 8px; font-size: 14px; color: var(--body); }
@@ -222,6 +224,7 @@ p { text-wrap: pretty; }
 .back-link { font-size: 13px; color: var(--muted); display: inline-block; margin-bottom: 52px; }
 .back-link:hover { color: var(--ink); }
 .case-hero h1 { font-size: clamp(54px, 8vw, 104px); letter-spacing: -0.05em; line-height: .95; margin: 16px 0; }
+.case-aka { font-size: 15px; color: var(--muted); margin: -6px 0 18px; letter-spacing: .02em; }
 .case-subtitle { font-size: clamp(19px, 2vw, 23px); max-width: 790px; color: var(--muted); margin: 0 0 44px; }
 .case-meta { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0; }
 .case-meta div { padding: 18px 16px 18px 0; }
