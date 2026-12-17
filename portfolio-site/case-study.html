@@ -3,8 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Happy Hour Finder — Case Study · Simon Addo</title>
-  <meta name="description" content="How Simon Addo designed and built Happy Hour Finder: a cross-platform deal-discovery app with an n8n data pipeline, a confidence-based publish gate, Postgres Row Level Security, and 967 tests.">
+  <!-- Measurement: consent defaults + Google Tag Manager.
+       Paste your container ID below. Until then, GTM does not load. -->
+  <script>
+    window.GTM_ID = 'GTM-KX5BL5Z3';
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    // No ad signals anywhere: this site runs no ads.
+    // Analytics off by default in the EEA, UK and Switzerland.
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE',
+               'IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE',
+               'IS','LI','NO','GB','CH']
+    });
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'granted'
+    });
+  </script>
+  <script>
+    (function(w,d,s,l,i){
+      if (!/^GTM-[A-Z0-9]+$/.test(i) || /^GTM-X+$/.test(i)) return;
+      w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+      var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+      j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+      f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer',window.GTM_ID);
+  </script>
+  <title>Daycap (formerly Happy Hour Finder) — Case Study · Simon Addo</title>
+  <meta name="description" content="How Simon Addo designed and built Daycap (formerly Happy Hour Finder): a cross-platform Chicago happy-hour app with an n8n data pipeline, a confidence-based publish gate, Postgres Row Level Security, and 3,309 tests.">
   <meta name="author" content="Simon Addo">
   <meta name="theme-color" content="#f5f2eb">
   <link rel="canonical" href="https://sir1602.github.io/Happy-Hour-Finder-portfolio/case-study.html">
@@ -12,7 +45,7 @@
   <link rel="apple-touch-icon" href="../site-assets/apple-touch-icon.png">
 
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Happy Hour Finder — Case Study">
+  <meta property="og:title" content="Daycap — Case Study">
   <meta property="og:description" content="Designing a discovery product where the hardest part isn't finding deals. It's knowing when to trust them.">
   <meta property="og:url" content="https://sir1602.github.io/Happy-Hour-Finder-portfolio/case-study.html">
   <meta property="og:image" content="https://sir1602.github.io/Happy-Hour-Finder-portfolio/site-assets/og-image.png">
@@ -46,7 +79,8 @@
     <section class="case-hero container">
       <a class="back-link" href="./">← Back to portfolio</a>
       <div class="eyebrow">Case study · 2026</div>
-      <h1>Happy Hour Finder</h1>
+      <h1>Daycap</h1>
+      <p class="case-aka">Formerly Happy Hour Finder</p>
       <p class="case-subtitle">Designing a discovery product where the hardest part isn't finding deals. It's knowing when to trust them.</p>
       <dl class="case-meta">
         <div><dt>Role</dt><dd>Solo: product, design, engineering</dd></div>
@@ -58,9 +92,9 @@
 
     <section class="case-image container" aria-label="App screens">
       <div class="case-showcase">
-        <div class="phone"><img src="../site-assets/home.webp" width="620" height="1333" alt="Daily Highlights home screen with two active deals"></div>
-        <div class="phone"><img src="../site-assets/explore.webp" width="620" height="1215" alt="Explore screen with search, day-of-week selector, filter chips, and deal cards for Rooftop Lounge and Brick Oven"></div>
-        <div class="phone"><img src="../site-assets/deal-detail.webp" width="620" height="1333" alt="Deal detail screen for Taco Bar with hours, tags, and a Check In button"></div>
+        <div class="phone"><img src="../site-assets/tonight.webp" width="620" height="1342" alt="Tonight screen with today's highlights, search, quick filters and the deals live now"></div>
+        <div class="phone"><img src="../site-assets/map.webp" width="620" height="1342" alt="Map of Chicago with clustered venue counts, price pins, and a 3 live in view button"></div>
+        <div class="phone"><img src="../site-assets/deal-detail.webp" width="620" height="1342" alt="Deal page with a live countdown dial, the days the deal runs, and Check in and Get directions buttons"></div>
       </div>
     </section>
 
@@ -83,13 +117,15 @@
           <div class="case-content">
             <div class="eyebrow">The product</div>
             <h2>A discovery loop built around action.</h2>
-            <p>The core flow goes from discovery to filtering to deal detail to an actual visit. Daily Highlights surfaces trending, new, and ending-soon deals. Explore adds server-side full-text search plus filters for neighborhood, deal type, price, and time of day.</p>
+            <p>The core flow goes from "what's on right now?" to a decision to an actual night out. Tonight opens on today's highlights and splits deals into Live now and Later today, with filters for neighborhood, features, price and time, and sorting by nearest, ending soonest or cheapest. The map shows the same deals, and one tap narrows it to what's live or starting within two hours.</p>
+            <p>Countdowns run on the venue's own clock, not the phone's, so a deal ends when the bar says it does wherever the viewer is.</p>
           </div>
           <ol class="feature-list">
-            <li><span>01</span><strong>Explore</strong><small>Server-side full-text search and real filters, plus a clustered map.</small></li>
-            <li><span>02</span><strong>Decide</strong><small>Live countdowns, schedules, reviews, and venue details.</small></li>
-            <li><span>03</span><strong>Visit</strong><small>Check-ins, points, levels, streaks, and badges.</small></li>
-            <li><span>04</span><strong>Contribute</strong><small>Submit a deal by photographing the menu, then correct what the scan read.</small></li>
+            <li><span>01</span><strong>Find</strong><small>Tonight, server-side search, real filters, and a clustered map on phones and the web.</small></li>
+            <li><span>02</span><strong>Decide</strong><small>Live countdowns, schedules, and when each deal was last checked against its source.</small></li>
+            <li><span>03</span><strong>Plan</strong><small>Save deals, start a plan, share its link, and let friends vote on where to go.</small></li>
+            <li><span>04</span><strong>Visit</strong><small>Check-ins, points, levels, streaks, and badges.</small></li>
+            <li><span>05</span><strong>Contribute</strong><small>Submit a deal by photographing the menu, then correct what the scan read.</small></li>
           </ol>
         </div>
       </div>
@@ -313,9 +349,9 @@
           <div class="eyebrow">Engineering quality</div>
           <h2>Build quality in from the start, not at the end.</h2>
           <div class="metrics">
-            <div><strong>967</strong><span>tests across 49 suites, run in CI on every PR</span></div>
-            <div><strong>20</strong><span>SQL migrations</span></div>
-            <div><strong>14</strong><span>Row Level Security policies</span></div>
+            <div><strong>3,309</strong><span>tests across 185 suites, run in CI on every PR</span></div>
+            <div><strong>110</strong><span>SQL migrations, each dry-run before it ships</span></div>
+            <div><strong>28</strong><span>Row Level Security policies</span></div>
             <div><strong>11</strong><span>n8n workflows, logic mirrored in tests</span></div>
             <div><strong>3</strong><span>platforms from one TypeScript codebase</span></div>
           </div>
@@ -326,13 +362,13 @@
 
     <section class="case-section container gallery" aria-labelledby="gallery-title">
       <div class="eyebrow">06 / The product</div>
-      <h2 id="gallery-title">From discovery to check-in.</h2>
+      <h2 id="gallery-title">From &ldquo;what&rsquo;s on?&rdquo; to out the door.</h2>
       <ul class="gallery-grid">
-        <li><figure><img src="../site-assets/home.webp" width="620" height="1333" loading="lazy" alt="Daily Highlights screen"><figcaption>Daily Highlights<span>Trending and ending-soon deals</span></figcaption></figure></li>
-        <li><figure><img src="../site-assets/deal-detail.webp" width="620" height="1333" loading="lazy" alt="Deal detail screen for Taco Bar"><figcaption>Deal detail<span>Hours, tags, reviews, check-in</span></figcaption></figure></li>
-        <li><figure><img src="../site-assets/submit.webp" width="620" height="1333" loading="lazy" alt="Submit a Deal form with an Add a photo of the menu option"><figcaption>Submit a deal<span>Start from a menu photo</span></figcaption></figure></li>
-        <li><figure><img src="../site-assets/visits.webp" width="620" height="1333" loading="lazy" alt="My Visits screen listing five check-ins"><figcaption>My Visits<span>Check-in history</span></figcaption></figure></li>
-        <li><figure><img src="../site-assets/settings.webp" width="620" height="1333" loading="lazy" alt="Settings screen showing level, points, and badges"><figcaption>Rewards<span>Points, levels, and badges</span></figcaption></figure></li>
+        <li><figure><img src="../site-assets/tonight.webp" width="620" height="1342" loading="lazy" alt="Tonight screen in dark mode"><figcaption>Tonight<span>Highlights, live now, later today</span></figcaption></figure></li>
+        <li><figure><img src="../site-assets/map.webp" width="620" height="1342" loading="lazy" alt="Clustered map of Chicago deals"><figcaption>Map<span>Clusters, prices, live in view</span></figcaption></figure></li>
+        <li><figure><img src="../site-assets/deal-detail.webp" width="620" height="1342" loading="lazy" alt="Deal page with a live countdown dial"><figcaption>Deal page<span>Countdown, days, last checked</span></figcaption></figure></li>
+        <li><figure><img src="../site-assets/search.webp" width="620" height="1342" loading="lazy" alt="Search screen with neighborhood and feature suggestions"><figcaption>Search<span>Venues, deals, neighborhoods</span></figcaption></figure></li>
+        <li><figure><img src="../site-assets/tonight-light.webp" width="620" height="1342" loading="lazy" alt="Tonight screen in light mode"><figcaption>Light mode<span>The same "Sunset" theme by day</span></figcaption></figure></li>
       </ul>
     </section>
 
@@ -353,7 +389,7 @@
             </article>
             <article class="tradeoff">
               <h3>One intake endpoint</h3>
-              <p>Every source takes the same path, which adds some plumbing. In return, adding a new source means pointing it at one webhook, not re-implementing dedupe.</p>
+              <p>Every automated source takes the same path, which adds some plumbing. In return, adding a new source means pointing it at one webhook, not re-implementing dedupe.</p>
             </article>
             <article class="tradeoff">
               <h3>Schedules as sibling rows</h3>
@@ -363,10 +399,9 @@
 
           <h3 class="eyebrow" style="margin-top:44px">What's next</h3>
           <ul class="next-list">
-            <li><strong>Server state</strong>Move data fetching onto React Query for built-in caching, retries, and loading states.</li>
+            <li><strong>Closed alpha</strong>Put it in testers' hands on iOS and Android, starting with its first build on a real iPhone, and watch launch and screen times in EAS Observe.</li>
             <li><strong>Design system</strong>Consolidate screens onto the shared UI primitives and remove ad-hoc duplicates.</li>
             <li><strong>Screen splits</strong>Break the largest screens into data hooks plus presentational components.</li>
-            <li><strong>Platform upgrade</strong>A separately tested Expo SDK upgrade to clear the remaining dev-tooling audit findings.</li>
           </ul>
         </div>
       </div>
@@ -375,7 +410,7 @@
     <section class="takeaway container">
       <div class="eyebrow">08 / Takeaway</div>
       <h2>Automate the work, not the judgment.</h2>
-      <p>Happy Hour Finder started as a local discovery idea and turned into a systems-design exercise: how do you combine messy outside information, automation, user-generated data, security, and a consumer app without making the user absorb the complexity?</p>
+      <p>Daycap started as Happy Hour Finder, a local discovery idea, and turned into a systems-design exercise: how do you combine messy outside information, automation, user-generated data, security, and a consumer app without making the user absorb the complexity?</p>
       <div class="hero-actions">
         <a class="button button-primary" href="https://github.com/sir1602/Happy-Hour-Finder-portfolio" target="_blank" rel="noopener noreferrer">View the source ↗</a>
         <a class="button button-ghost" href="mailto:SirAddo11@gmail.com">Email me</a>
@@ -390,6 +425,7 @@
       <a href="mailto:SirAddo11@gmail.com">Email</a>
       <a href="https://github.com/sir1602" target="_blank" rel="noopener noreferrer">GitHub</a>
     </nav>
+    <p class="footer-note">This site uses Google Analytics to see which pages visitors read. No ad tracking.</p>
   </footer>
   <script src="./workflow-motion.js" defer></script>
 </body>
