@@ -137,7 +137,7 @@
         <div class="case-content wide">
           <div class="eyebrow">Data + automation</div>
           <h2>Automation with a safety valve.</h2>
-          <p>Deals aren't hand-curated. A set of <strong>11 n8n workflows</strong> discovers venues, reads happy hours off their websites, re-checks every live deal nightly, and sends anything uncertain to a person before it reaches the app. Every source goes through <strong>one intake endpoint</strong>, so dedupe, geocoding, and the publish decision each live in exactly one place.</p>
+          <p>Deals aren't hand-curated. A set of <strong>12 n8n workflows</strong> discovers venues, reads happy hours off their websites, re-checks every live deal nightly, and sends anything uncertain to a person before it reaches the app. Every automated source of new deals goes through <strong>one intake endpoint</strong>, so dedupe, geocoding, and the publish decision each live in exactly one place.</p>
 
           <figure class="diagram">
             <svg class="diagram-desktop" viewBox="0 0 900 330" role="img" aria-labelledby="pipe-title pipe-desc">
@@ -221,8 +221,8 @@
             <li><strong>AI proposes, people decide</strong>The deep-probe workflow can only file proposals. It has no write path to live deals.</li>
           </ul>
 
-          <h3 class="flow-heading">The 11 workflows, in motion</h3>
-          <p>Under that picture sit eleven n8n workflows that hand work to each other. Pick a run to watch which ones take part, or select any box to see what it does.</p>
+          <h3 class="flow-heading">The 12 workflows, in motion</h3>
+          <p>Under that picture sit twelve n8n workflows that hand work to each other. Pick a run to watch which ones take part, or select any box to see what it does.</p>
 
           <figure class="diagram flow" id="workflow-motion">
             <div class="flow-controls" role="group" aria-label="Choose a run">
@@ -236,8 +236,8 @@
             <p class="flow-hint">Swipe the map sideways to see all of it. It follows the run as it plays.</p>
             <div class="flow-canvas">
               <svg viewBox="0 0 984 576" role="group" aria-labelledby="flow-title flow-desc">
-                <title id="flow-title">How the eleven n8n workflows connect</title>
-                <desc id="flow-desc">Triggers on the left: weekly discovery, burst area scan, the weekly venue batch sheet, the app, the nightly re-check and the artwork backfill. Sub-workflows in the middle: the Area Scan Engine, the Site Crawler and the Deep Probe. The intake API, with Menu Photo OCR beneath it, is the one door for automated sources into Supabase, where SQL applies the publish gate. Deals go live, or wait in a review queue that the Monday digest and review console work through. App submissions are saved straight to that queue. A failure alert watches every workflow.</desc>
+                <title id="flow-title">How the twelve n8n workflows connect</title>
+                <desc id="flow-desc">Triggers on the left: weekly discovery, burst area scan, the weekly venue batch sheet, the app, the nightly re-check and the artwork backfill. Sub-workflows in the middle: the Area Scan Engine, the Site Crawler and the Deep Probe. The intake API, with Menu Photo OCR beneath it, is the one door for automated sources into Supabase, where SQL applies the publish gate. Deals go live, or wait in a review queue that the Monday digest and review console work through. App submissions are saved straight to that queue, and the nightly re-check sends happy-hour PDF menus to the Menu PDF reader, which files proposed fixes there too. A failure alert watches every workflow.</desc>
                 <defs>
                   <marker id="farr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8f8a7e"/></marker>
                   <marker id="farr-on" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7d5f1c"/></marker>
@@ -264,6 +264,8 @@
                   <g class="f-edge" id="e-wf2-probe"><path class="f-halo" d="M200 402 H230 V441 H258"/><path id="p-wf2-probe" class="d-line" d="M200 402 H230 V441 H258" marker-end="url(#farr)"/></g>
                   <g class="f-edge" id="e-queue-wf4"><path class="f-halo" d="M845 336 V382"/><path id="p-queue-wf4" class="d-line" d="M845 336 V382" marker-end="url(#farr)"/></g>
                   <g class="f-edge" id="e-wf4-db"><path class="f-halo" d="M940 419 H962 V175 H942"/><path id="p-wf4-db" class="d-line" d="M940 419 H962 V175 H942" marker-end="url(#farr)"/></g>
+                  <g class="f-edge" id="e-wf2-menupdf"><path class="f-halo" d="M200 394 H470 V334 H498"/><path id="p-wf2-menupdf" class="d-line" d="M200 394 H470 V334 H498" marker-end="url(#farr)"/></g>
+                  <g class="f-edge" id="e-menupdf-queue"><path class="f-halo" d="M690 312 H748"/><path id="p-menupdf-queue" class="d-line" d="M690 312 H748" marker-end="url(#farr)"/></g>
                   <g class="f-edge" id="e-wf6-alert"><path class="f-halo" d="M110 500 V520"/><path id="p-wf6-alert" class="d-line watch" d="M110 500 V520" marker-end="url(#farr)"/></g>
                   <g class="f-edge" id="e-probe-alert"><path class="f-halo" d="M350 470 V520"/><path id="p-probe-alert" class="d-line watch" d="M350 470 V520" marker-end="url(#farr)"/></g>
                   <g class="f-edge" id="e-wf4-alert"><path class="f-halo" d="M845 454 V520"/><path id="p-wf4-alert" class="d-line watch" d="M845 454 V520" marker-end="url(#farr)"/></g>
@@ -294,6 +296,7 @@
                 <g class="f-node" id="n-probe" tabindex="0" role="button" aria-label="Deep Probe: show details"><rect class="d-box" x="260" y="412" width="180" height="58" rx="12"/><text class="d-title" x="274" y="435">Deep Probe</text><text class="d-sub" x="274" y="454">for sites HTTP can&#x27;t read</text><g class="f-ai" aria-hidden="true"><rect x="408" y="421" width="22" height="14" rx="7"/><text x="419" y="431.5">AI</text></g></g>
                 <g class="f-node" id="n-wf1" tabindex="0" role="button" aria-label="Intake API: show details"><rect class="d-box dark" x="500" y="40" width="190" height="96" rx="12"/><text class="d-title inv" x="514" y="64">Intake API</text><text class="d-sub inv" x="514" y="83">WF1 · one door for every</text><text class="d-sub inv" x="514" y="99">automated source: dedupe,</text><text class="d-sub inv" x="514" y="115">geocode, normalize</text><g class="f-ai" aria-hidden="true"><rect x="658" y="49" width="22" height="14" rx="7"/><text x="669" y="59.5">AI</text></g></g>
                 <g class="f-node" id="n-ocr" tabindex="0" role="button" aria-label="Menu Photo OCR: show details"><rect class="d-box" x="500" y="180" width="190" height="58" rx="12"/><text class="d-title" x="514" y="203">Menu Photo OCR</text><text class="d-sub" x="514" y="222">reads it, writes nothing</text><g class="f-ai" aria-hidden="true"><rect x="658" y="189" width="22" height="14" rx="7"/><text x="669" y="199.5">AI</text></g></g>
+                <g class="f-node" id="n-menupdf" tabindex="0" role="button" aria-label="Menu PDF: show details"><rect class="d-box" x="500" y="304" width="190" height="56" rx="12"/><text class="d-title" x="514" y="327">Menu PDF</text><text class="d-sub" x="514" y="346">reads PDF menus, files fixes</text><g class="f-ai" aria-hidden="true"><rect x="658" y="313" width="22" height="14" rx="7"/><text x="669" y="323.5">AI</text></g></g>
                 <g class="f-node" id="n-active" tabindex="0" role="button" aria-label="Live in the app: show details"><rect class="d-box ok" x="750" y="30" width="190" height="56" rx="12"/><text class="d-title" x="764" y="53">Live in the app</text><text class="d-sub" x="764" y="72">active deals</text></g>
                 <g class="f-node" id="n-db" tabindex="0" role="button" aria-label="Publish gate: show details"><rect class="d-box key" x="750" y="120" width="190" height="110" rx="12"/><text class="d-label gold" x="766" y="144">PUBLISH GATE, IN SQL</text><text class="d-title" x="766" y="168">confidence ≥ 0.80</text><text class="d-sub" x="766" y="186">and</text><text class="d-title" x="766" y="206">a parseable window</text></g>
                 <g class="f-node" id="n-queue" tabindex="0" role="button" aria-label="Review queue: show details"><rect class="d-box hold" x="750" y="264" width="190" height="72" rx="12"/><text class="d-title" x="764" y="288">Review queue</text><text class="d-sub" x="764" y="307">pending deals, proposed</text><text class="d-sub" x="764" y="323">fixes, venue photos</text></g>
@@ -352,7 +355,7 @@
             <div><strong>3,309</strong><span>tests across 185 suites, run in CI on every PR</span></div>
             <div><strong>110</strong><span>SQL migrations, each dry-run before it ships</span></div>
             <div><strong>28</strong><span>Row Level Security policies</span></div>
-            <div><strong>11</strong><span>n8n workflows, logic mirrored in tests</span></div>
+            <div><strong>12</strong><span>n8n workflows, logic mirrored in tests</span></div>
             <div><strong>3</strong><span>platforms from one TypeScript codebase</span></div>
           </div>
           <p>Screen behavior lives in hooks, so most logic can be tested without rendering native maps or camera flows. The code inside the n8n workflows is mirrored in the repo and regression-tested too. The app also handles the unhappy paths: cached reads, offline banners, skeleton loading, error boundaries, and a clear screen when configuration is missing.</p>
