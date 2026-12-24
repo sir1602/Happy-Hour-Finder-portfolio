@@ -1,6 +1,6 @@
 /* eslint-env browser */
 // Animated map of the n8n workflows on the case study. Each run is a list of steps: a step lights
-// its boxes, traces its lines in gold and sends a dot along each one. Selecting a box pauses the
+// its boxes, traces its lines in the accent color and sends a dot along each one. Selecting a box pauses the
 // run and explains that workflow instead. Without JS the full map still shows, unanimated.
 (function () {
   const fig = document.getElementById('workflow-motion');
@@ -146,7 +146,7 @@
     });
   }
 
-  // Draws a gold copy of each line over the grey one, in step with a dot travelling along it.
+  // Draws an accent-colored copy of each line over the grey one, in step with a dot travelling along it.
   function trace(paths, instant) {
     clearMotion();
     const marker = svg.classList.contains('is-alert') ? 'url(#farr-alert)' : 'url(#farr-on)';

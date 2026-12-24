@@ -39,7 +39,7 @@
   <title>Daycap (formerly Happy Hour Finder) — Case Study · Simon Addo</title>
   <meta name="description" content="How Simon Addo designed and built Daycap (formerly Happy Hour Finder): a cross-platform Chicago happy-hour app with an n8n data pipeline, a confidence-based publish gate, Postgres Row Level Security, and 3,309 tests.">
   <meta name="author" content="Simon Addo">
-  <meta name="theme-color" content="#f5f2eb">
+  <meta name="theme-color" content="#f6f3fa">
   <link rel="canonical" href="https://sir1602.github.io/Happy-Hour-Finder-portfolio/case-study.html">
   <link rel="icon" href="./site-assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./site-assets/apple-touch-icon.png">
@@ -144,8 +144,8 @@
               <title id="pipe-title">Content pipeline</title>
               <desc id="pipe-desc">Area scans and user submissions feed a single intake API. Nightly re-validation and the intake both pass through a publish gate that requires confidence of at least 0.80 and a parseable time window. Passing deals go live; everything else waits in a human review queue. Menu photos go through OCR, which returns fields to the user's form instead of writing to the database.</desc>
               <defs>
-                <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8f8a7e"/></marker>
-                <marker id="arr-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7d5f1c"/></marker>
+                <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill: var(--edge)"/></marker>
+                <marker id="arr-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill: var(--accent-ink)"/></marker>
               </defs>
 
               <text class="d-label" x="20" y="16">SOURCES</text>
@@ -172,7 +172,7 @@
               <text class="d-sub" x="286" y="240">extracts fields, writes nothing</text>
 
               <rect class="d-box key" x="510" y="104" width="175" height="116" rx="12"/>
-              <text class="d-label gold" x="526" y="128">PUBLISH GATE</text>
+              <text class="d-label accent" x="526" y="128">PUBLISH GATE</text>
               <text class="d-title" x="526" y="152">confidence ≥ 0.80</text>
               <text class="d-sub" x="526" y="170">and</text>
               <text class="d-title" x="526" y="190">time window parses</text>
@@ -189,8 +189,8 @@
               <path class="d-line" d="M210 61 H240 V92 H268" marker-end="url(#arr)"/>
               <path class="d-line" d="M210 145 H240 V122 H268" marker-end="url(#arr)"/>
               <path class="d-line" d="M190 182 V222 H268" marker-end="url(#arr)"/>
-              <path class="d-line back" d="M270 244 H160 V185" marker-end="url(#arr-gold)"/>
-              <text class="d-label gold" x="232" y="270">FIELDS RETURN TO THE FORM</text>
+              <path class="d-line back" d="M270 244 H160 V185" marker-end="url(#arr-accent)"/>
+              <text class="d-label accent" x="232" y="270">FIELDS RETURN TO THE FORM</text>
               <path class="d-line" d="M450 106 H480 V150 H508" marker-end="url(#arr)"/>
               <path class="d-line" d="M210 281 H597 V222" marker-end="url(#arr)"/>
               <path class="d-line" d="M685 140 H712 V67 H738" marker-end="url(#arr)"/>
@@ -239,9 +239,9 @@
                 <title id="flow-title">How the twelve n8n workflows connect</title>
                 <desc id="flow-desc">Triggers on the left: weekly discovery, burst area scan, the weekly venue batch sheet, the app, the nightly re-check and the artwork backfill. Sub-workflows in the middle: the Area Scan Engine, the Site Crawler and the Deep Probe. The intake API, with Menu Photo OCR beneath it, is the one door for automated sources into Supabase, where SQL applies the publish gate. Deals go live, or wait in a review queue that the Monday digest and review console work through. App submissions are saved straight to that queue, and the nightly re-check sends happy-hour PDF menus to the Menu PDF reader, which files proposed fixes there too. A failure alert watches every workflow.</desc>
                 <defs>
-                  <marker id="farr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8f8a7e"/></marker>
-                  <marker id="farr-on" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7d5f1c"/></marker>
-                  <marker id="farr-alert" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a3402b"/></marker>
+                  <marker id="farr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill: var(--edge)"/></marker>
+                  <marker id="farr-on" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill: var(--accent-ink)"/></marker>
+                  <marker id="farr-alert" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill: var(--alert-ink)"/></marker>
                 </defs>
 
                 <g class="f-paths">
@@ -278,7 +278,7 @@
                   <text class="d-label" x="750" y="12">SUPABASE</text>
                   <text class="d-label" x="852" y="108">PASS</text>
                   <text class="d-label" x="852" y="251">ELSE</text>
-                  <text class="d-label gold" x="234" y="270">BACK TO THE FORM</text>
+                  <text class="d-label accent" x="234" y="270">BACK TO THE FORM</text>
                   <text class="d-label" x="520" y="288">SAVED AS PENDING</text>
                   <text class="d-label" x="520" y="376">VERDICTS</text>
                   <text class="d-label" x="520" y="435">PROPOSALS ONLY</text>
@@ -298,7 +298,7 @@
                 <g class="f-node" id="n-ocr" tabindex="0" role="button" aria-label="Menu Photo OCR: show details"><rect class="d-box" x="500" y="180" width="190" height="58" rx="12"/><text class="d-title" x="514" y="203">Menu Photo OCR</text><text class="d-sub" x="514" y="222">reads it, writes nothing</text><g class="f-ai" aria-hidden="true"><rect x="658" y="189" width="22" height="14" rx="7"/><text x="669" y="199.5">AI</text></g></g>
                 <g class="f-node" id="n-menupdf" tabindex="0" role="button" aria-label="Menu PDF: show details"><rect class="d-box" x="500" y="304" width="190" height="56" rx="12"/><text class="d-title" x="514" y="327">Menu PDF</text><text class="d-sub" x="514" y="346">reads PDF menus, files fixes</text><g class="f-ai" aria-hidden="true"><rect x="658" y="313" width="22" height="14" rx="7"/><text x="669" y="323.5">AI</text></g></g>
                 <g class="f-node" id="n-active" tabindex="0" role="button" aria-label="Live in the app: show details"><rect class="d-box ok" x="750" y="30" width="190" height="56" rx="12"/><text class="d-title" x="764" y="53">Live in the app</text><text class="d-sub" x="764" y="72">active deals</text></g>
-                <g class="f-node" id="n-db" tabindex="0" role="button" aria-label="Publish gate: show details"><rect class="d-box key" x="750" y="120" width="190" height="110" rx="12"/><text class="d-label gold" x="766" y="144">PUBLISH GATE, IN SQL</text><text class="d-title" x="766" y="168">confidence ≥ 0.80</text><text class="d-sub" x="766" y="186">and</text><text class="d-title" x="766" y="206">a parseable window</text></g>
+                <g class="f-node" id="n-db" tabindex="0" role="button" aria-label="Publish gate: show details"><rect class="d-box key" x="750" y="120" width="190" height="110" rx="12"/><text class="d-label accent" x="766" y="144">PUBLISH GATE, IN SQL</text><text class="d-title" x="766" y="168">confidence ≥ 0.80</text><text class="d-sub" x="766" y="186">and</text><text class="d-title" x="766" y="206">a parseable window</text></g>
                 <g class="f-node" id="n-queue" tabindex="0" role="button" aria-label="Review queue: show details"><rect class="d-box hold" x="750" y="264" width="190" height="72" rx="12"/><text class="d-title" x="764" y="288">Review queue</text><text class="d-sub" x="764" y="307">pending deals, proposed</text><text class="d-sub" x="764" y="323">fixes, venue photos</text></g>
                 <g class="f-node" id="n-wf4" tabindex="0" role="button" aria-label="Review digest: show details"><rect class="d-box" x="750" y="384" width="190" height="70" rx="12"/><text class="d-title" x="764" y="408">Review digest</text><text class="d-sub" x="764" y="427">WF4 · Monday email</text><text class="d-sub" x="764" y="443">and a live console</text></g>
                 <g class="f-node f-alert" id="n-alert" tabindex="0" role="button" aria-label="Failure Alert: show details"><rect class="d-box" x="20" y="522" width="920" height="40" rx="12"/><text class="d-title" x="36" y="547">Failure Alert</text><text class="d-sub" x="148" y="547">watches every workflow: a crash, or a schedule that never fired, pushes to my phone and then sends an email</text></g>
@@ -318,7 +318,7 @@
                 <button type="button" class="flow-btn" data-action="next" aria-label="Next step">→</button>
               </div>
             </div>
-            <figcaption>Gold traces the run in progress. "AI" marks the workflows that call Gemini. The model only reads and proposes: what it reads reaches the database through SQL functions that enforce the guardrails above, and app submissions always wait for review.</figcaption>
+            <figcaption>Coral traces the run in progress. "AI" marks the workflows that call Gemini. The model only reads and proposes: what it reads reaches the database through SQL functions that enforce the guardrails above, and app submissions always wait for review.</figcaption>
           </figure>
         </div>
       </div>
