@@ -14,5 +14,7 @@ for reference; edit the root copies and re-sync.
 ## Assets
 `/site-assets/` holds web-optimized screenshots (WebP), the favicon, the Apple touch icon, and the
 1200×630 social preview image. The screenshots are of Daycap's web build at 390×844 (2× scale),
-taken 17 December 2026 against live data, resized to 620 px wide. The social preview uses the
+taken against live data and resized to 620 px wide. The dark set and `tonight-light.webp` were taken
+17 December 2026. The other `-light` files were taken 23 December 2026 with the browser clock set to
+the same moment on the 17th, so the times match across both sets. The social preview uses the
 Tonight and deal screenshots.
